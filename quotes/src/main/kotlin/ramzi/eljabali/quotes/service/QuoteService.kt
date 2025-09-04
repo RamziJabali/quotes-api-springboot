@@ -10,6 +10,7 @@ import ramzi.eljabali.quotes.db.entities.Quote
 import ramzi.eljabali.quotes.db.entities.Tag
 import ramzi.eljabali.quotes.repositories.QuoteRepository
 import ramzi.eljabali.quotes.repositories.TagRepository
+import kotlin.math.PI
 import kotlin.random.Random
 
 @Service
@@ -48,4 +49,8 @@ class QuoteService(
         ).first()
         return quote.toQuoteResponse()
     }
+
+    @Transactional(readOnly = true)
+    fun getAllTags() = tagRepository.findAll()
+
 }
